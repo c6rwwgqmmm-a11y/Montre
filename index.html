@@ -83,8 +83,8 @@ pre{font:13px/1.5 "Red Hat Mono",monospace;background:var(--bg);border:1px solid
 <script>
 {
   // 1. Les identifiants découverts avec nRF Connect
-  const SERVICE = 0xcc00;      // le service du fabricant
-  const ETAT    = 0xcc03;      // la caractéristique qui contient batterie + heure
+  const SERVICE = '0000cc00-0000-1000-8000-00805f9b34fb';      // le service du fabricant
+  const ETAT    = '0000cc03-0000-1000-8000-00805f9b34fb';      // la caractéristique qui contient batterie + heure
 
   // Le rôle de chaque octet, tel que vous l'avez décodé
   const ROLES = ['batt','année','mois','jour','heure','min','sec'];
@@ -153,7 +153,7 @@ pre{font:13px/1.5 "Red Hat Mono",monospace;background:var(--bg);border:1px solid
       log('Connexion réussie à ' + (appareil.name || '?'));
       await lire();
     } catch (e) {
-      $('status').textContent = 'Échec : ' + e.message;
+      $('status').textContent = 'Échec : ' + String(e);
       log('Erreur : ' + e.message);
     }
   }
