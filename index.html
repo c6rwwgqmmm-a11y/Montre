@@ -232,7 +232,7 @@ details summary{cursor:pointer;font:700 18px "Red Hat Display",sans-serif;paddin
     if (nom === 'cc04' && o.length) {
       if (o[0] === 0xF3 && o[1] === 0x14) { $('mBp').textContent = `${o[2]}/${o[3]}`; texte = `Tension ${o[2]}/${o[3]}`; }
       else if (o[0] === 0xF3 && o[1] === 0x18) { texte = 'Montre → Trouver mon téléphone'; alarme(true); }
-      else if (o[0] === 0x20 && o[10]) { $('mHr').textContent = o[10]; texte = `Cœur ${o[10]} bpm (hypothèse)`; }
+      else if (o[0] === 0x20 && o[10]) { $('mHr').textContent = o[10]; texte = `Cœur ${o[10]} bpm`; }
       else if (o[0] === 0x08) texte = 'Accusé de réception vibration';
     }
     log('réception', nom, o, texte);
